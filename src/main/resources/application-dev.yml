@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/jwt
+    driver-class-name: org.mariadb.jdbc.Driver
+    username: root
+    password: root
+
+  jpa:
+    generate-ddl: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      # 개발 초기 : create, update
+      #        # 테스트 서버 : update , validate
+      #        # 운영 : validate , none
+    properties:
+      hibernate:
+        format_sql: true #To beautify or pretty print the SQL
+        show_sql: true #show sql
+
+server:
+  port: 8086
+
+jwt:
+  secretKey: U29tZVNlY3JldEtleVdpdGhNb3JlVGhhbkNvbmZpZ3VyYWJsZUxlbmd0aA==
+  issuer: minsoo
+  auth-header:
+    auth-key: "Authorization"
+    auth-value-prefix: "Bearer "
+  access-token-expired: 30000 # millisecond (1000 = 1초)
+  refresh-token-expired: 60000

@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:tcp://localhost/C:\minsoo-workspace\database\eventDB
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      # 개발 초기 : create, update
+      #        # 테스트 서버 : update , validate
+      #        # 운영 : validate , none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        format_sql: true #To beautify or pretty print the SQL
+        show_sql: true #show sql
+
+server:
+  port: 8086
+
+jwt:
+  secretKey: U29tZVNlY3JldEtleVdpdGhNb3JlVGhhbkNvbmZpZ3VyYWJsZUxlbmd0aA==
+  issuer: minsoo
+  auth-header:
+    auth-key: "Authorization"
+    auth-value-prefix: "Bearer "
+  access-token-expired: 10000 # millisecond (1000 = 1초) / 현재 10 초
+  refresh-token-expired: 100000
